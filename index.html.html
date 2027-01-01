@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Año Nuevo Muchachos</title>
+
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración personalizada de Tailwind para animaciones de entrada y tipografía -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-32px) scale(0.96)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        titleReveal: {
+                            '0%': { opacity: '0', transform: 'translateY(28px) scale(0.92)', letterSpacing: '0.18em', filter: 'blur(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)', letterSpacing: '0.04em', filter: 'blur(0px)' },
+                        },
+                        lineExpand: {
+                            '0%': { opacity: '0', transform: 'scaleX(0)' },
+                            '100%': { opacity: '1', transform: 'scaleX(1)' },
+                        },
+                        photoEntrance: {
+                            '0%': { opacity: '0', transform: 'translateY(48px) scale(0.93)', filter: 'blur(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0px)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        floatGlow: {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+                            '50%': { opacity: '0.75', transform: 'scale(1.06)' },
+                        },
+                        shimmerText: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        }
+                    },
+                    animation: {
+                        'fade-down': 'fadeDown 0.9s cubic-bezier(0.16, 1, 0.3, 1) both',
+                        'title-reveal': 'titleReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) both',
+                        'line-expand': 'lineExpand 1s cubic-bezier(0.16, 1, 0.3, 1) both',
+                        'photo-entrance': 'photoEntrance 1.25s cubic-bezier(0.16, 1, 0.3, 1) both',
+                        'fade-up': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both',
+                        'float-glow': 'floatGlow 5s ease-in-out infinite',
+                        'shimmer-text': 'shimmerText 6s ease infinite',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-200 relative">
+
+    <!-- Lienzo responsivo de fondo para partículas doradas y fuegos artificiales -->
+    <canvas id="celebration-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Resplandores ambientales de fondo en tonos cálidos de celebración -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] sm:w-[48rem] sm:h-[48rem] rounded-full bg-amber-500/15 blur-3xl animate-float-glow"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[24rem] h-[24rem] rounded-full bg-yellow-400/10 blur-3xl animate-float-glow [animation-delay:1.8s]"></div>
+        <div class="absolute bottom-10 right-1/4 w-[20rem] h-[20rem] rounded-full bg-orange-500/10 blur-3xl animate-float-glow [animation-delay:3s]"></div>
+    </div>
+
+    <!-- Contenedor principal de la Landing Page -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- Encabezado principal con animaciones escalonadas -->
+        <header class="w-full max-w-5xl text-center mb-8 sm:mb-12">
+
+            <!-- Insignia superior animada -->
+            <div class="anim-target animate-fade-down [animation-delay:150ms] inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-300/25 text-amber-200 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-5 shadow-lg shadow-amber-500/5 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>Celebración &bull; 2027</span>
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            </div>
+
+            <!-- Título principal gigante -->
+            <h1 class="anim-target animate-title-reveal [animation-delay:350ms] text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-wide leading-tight uppercase bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-[length:200%_auto] animate-shimmer-text bg-clip-text text-transparent drop-shadow-[0_6px_28px_rgba(251,191,36,0.28)]">
+                FELIZ AÑO NUEVO MUCHACHOS
+            </h1>
+
+            <!-- Línea decorativa dorada que se expande desde el centro -->
+            <div class="anim-target animate-line-expand [animation-delay:650ms] mt-5 sm:mt-6 mx-auto w-32 sm:w-48 h-1 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+        </header>
+
+        <!-- Sección central con la fotografía principal -->
+        <section aria-label="Fotografía de Año Nuevo" class="w-full max-w-4xl mx-auto">
+            <div class="anim-target animate-photo-entrance [animation-delay:800ms] relative group">
+
+                <!-- Halo luminoso cálido detrás del marco -->
+                <div class="absolute -inset-1 sm:-inset-1.5 rounded-3xl bg-gradient-to-r from-amber-400/40 via-yellow-200/35 to-orange-400/40 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <!-- Marco elegante de cristal oscuro -->
+                <div class="relative rounded-3xl p-2 sm:p-3 bg-slate-900/80 border border-amber-200/20 shadow-2xl shadow-black/70 backdrop-blur-sm overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.01]">
+                    <div class="relative overflow-hidden rounded-2xl bg-slate-950 flex items-center justify-center">
+                        <!-- Imagen cargada directamente desde Google Drive con enlaces de respaldo automáticos -->
+                        <img
+                            id="hero-photo"
+                            src="https://lh3.googleusercontent.com/d/12u8miIq5SsAly07L7tvcOeP2Ly-tEa7b=w1600"
+                            alt="Celebración de Feliz Año Nuevo Muchachos"
+                            referrerpolicy="no-referrer"
+                            data-fallback-index="0"
+                            onerror="const urls=['https://drive.google.com/thumbnail?id=12u8miIq5SsAly07L7tvcOeP2Ly-tEa7b&sz=w1600','https://drive.google.com/uc?export=view&id=12u8miIq5SsAly07L7tvcOeP2Ly-tEa7b','https://placehold.co/1200x900/0f172a/fbbf24?text=Feliz+A%C3%B1o+Nuevo+Muchachos']; const i=Number(this.dataset.fallbackIndex||0); if(i<urls.length){this.dataset.fallbackIndex=i+1; this.src=urls[i];} else {this.onerror=null;}"
+                            class="w-full h-auto max-h-[72vh] object-contain mx-auto rounded-2xl transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+
+                        <!-- Brillo sutil superior tipo cristal -->
+                        <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del mensaje de agradecimiento -->
+        <section aria-label="Mensaje de agradecimiento" class="w-full max-w-4xl mx-auto mt-7 sm:mt-9 flex flex-col items-center">
+            <p class="anim-target animate-fade-up [animation-delay:1100ms] max-w-2xl text-center text-lg sm:text-xl md:text-2xl font-medium leading-relaxed text-amber-100/95 tracking-wide px-4 drop-shadow-[0_2px_12px_rgba(251,191,36,0.2)]">
+                Gracias por ser parte de buenos momentos y crear momentos felices
+            </p>
+        </section>
+
+        <!-- Controles interactivos sutiles -->
+        <footer class="anim-target animate-fade-up [animation-delay:1300ms] mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <button
+                type="button"
+                id="celebrate-btn"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+                </svg>
+                <span>Lanzar fuegos artificiales</span>
+            </button>
+
+            <button
+                type="button"
+                id="replay-btn"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-200/25 text-amber-100 font-semibold text-sm shadow-lg backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <span>Repetir animaciones</span>
+            </button>
+        </footer>
+    </main>
+
+    <!-- Lógica de animaciones y fuegos artificiales -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('celebration-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            const replayBtn = document.getElementById('replay-btn');
+
+            let width = 0;
+            let height = 0;
+            const ambientSparks = [];
+            const particles = [];
+            const COLORS = ['#fde68a', '#fbbf24', '#f59e0b', '#fef08a', '#fb923c', '#ffffff'];
+
+            /**
+             * Ajusta el tamaño del canvas al contenedor de la ventana con soporte HiDPI.
+             */
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                createAmbientSparks();
+            }
+
+            /**
+             * Crea partículas doradas flotantes de ambiente.
+             */
+            function createAmbientSparks() {
+                ambientSparks.length = 0;
+                const count = Math.min(Math.floor((width * height) / 22000), 65);
+                for (let i = 0; i < count; i++) {
+                    ambientSparks.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.8 + 0.6,
+                        speedY: -(Math.random() * 0.35 + 0.12),
+                        speedX: (Math.random() - 0.5) * 0.2,
+                        alpha: Math.random() * 0.5 + 0.15,
+                        twinkleSpeed: Math.random() * 0.02 + 0.008,
+                        phase: Math.random() * Math.PI * 2,
+                        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+                    });
+                }
+            }
+
+            /**
+             * Genera un estallido de fuegos artificiales en las coordenadas (x, y).
+             */
+            function createFirework(x, y, particleCount = 46) {
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.2;
+                    const speed = Math.random() * 4.8 + 1.6;
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        gravity: 0.055,
+                        friction: 0.975,
+                        radius: Math.random() * 2.4 + 1.1,
+                        alpha: 1,
+                        decay: Math.random() * 0.015 + 0.012,
+                        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+                    });
+                }
+            }
+
+            /**
+             * Lanza una secuencia festiva inicial de fuegos artificiales alrededor del encabezado.
+             */
+            function launchCelebrationBurst() {
+                if (!width || !height) return;
+                const spots = [
+                    { x: width * 0.2, y: height * 0.22, delay: 120 },
+                    { x: width * 0.8, y: height * 0.2, delay: 380 },
+                    { x: width * 0.5, y: height * 0.14, delay: 680 },
+                    { x: width * 0.15, y: height * 0.45, delay: 980 },
+                    { x: width * 0.85, y: height * 0.42, delay: 1220 }
+                ];
+
+                spots.forEach(function (spot) {
+                    setTimeout(function () {
+                        createFirework(spot.x, spot.y, 42);
+                    }, spot.delay);
+                });
+            }
+
+            /**
+             * Bucle principal de animación del canvas.
+             */
+            function animateCanvas() {
+                if (!ctx) return;
+
+                try {
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Dibuja destellos flotantes de ambiente
+                    for (let i = 0; i < ambientSparks.length; i++) {
+                        const s = ambientSparks[i];
+                        s.y += s.speedY;
+                        s.x += s.speedX;
+                        s.phase += s.twinkleSpeed;
+
+                        if (s.y < -10) {
+                            s.y = height + 10;
+                            s.x = Math.random() * width;
+                        }
+                        if (s.x < -10) s.x = width + 10;
+                        if (s.x > width + 10) s.x = -10;
+
+                        const currentAlpha = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+                        ctx.save();
+                        ctx.globalAlpha = currentAlpha;
+                        ctx.fillStyle = s.color;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    // Actualiza y dibuja partículas de fuegos artificiales
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        p.vx *= p.friction;
+                        p.vy *= p.friction;
+                        p.vy += p.gravity;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.alpha -= p.decay;
+
+                        if (p.alpha <= 0.02) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = p.color;
+                        ctx.shadowBlur = 10;
+                        ctx.shadowColor = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                } catch (err) {
+                    console.error('Error en el ciclo de animación:', err);
+                }
+
+                requestAnimationFrame(animateCanvas);
+            }
+
+            /**
+             * Reinicia todas las animaciones de entrada escalonadas de la página.
+             */
+            function replayEntranceAnimations() {
+                const animatedElements = document.querySelectorAll('.anim-target');
+                animatedElements.forEach(function (el) {
+                    const animClasses = Array.from(el.classList).filter(function (cls) {
+                        return cls.startsWith('animate-') && cls !== 'animate-shimmer-text';
+                    });
+
+                    el.classList.remove(...animClasses);
+                    void el.offsetWidth;
+                    el.classList.add(...animClasses);
+                });
+
+                launchCelebrationBurst();
+            }
+
+            // Eventos de botones interactivos
+            if (celebrateBtn) {
+                celebrateBtn.addEventListener('click', function () {
+                    launchCelebrationBurst();
+                });
+            }
+
+            if (replayBtn) {
+                replayBtn.addEventListener('click', function () {
+                    replayEntranceAnimations();
+                });
+            }
+
+            // Permite lanzar un fuego artificial tocando o haciendo clic en el fondo
+            document.addEventListener('click', function (event) {
+                const clickedInteractive = event.target.closest('button');
+                if (!clickedInteractive) {
+                    createFirework(event.clientX, event.clientY, 38);
+                }
+            });
+
+            // Eventos de ventana
+            window.addEventListener('resize', resizeCanvas);
+
+            window.onload = function () {
+                resizeCanvas();
+                animateCanvas();
+                launchCelebrationBurst();
+
+                // Fuegos artificiales ocasionales y sutiles cada pocos segundos
+                setInterval(function () {
+                    if (document.visibilityState === 'visible') {
+                        const rx = width * (0.12 + Math.random() * 0.76);
+                        const ry = height * (0.12 + Math.random() * 0.32);
+                        createFirework(rx, ry, 30);
+                    }
+                }, 4800);
+            };
+        })();
+    </script>
+</body>
+</html>
